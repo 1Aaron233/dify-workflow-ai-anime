@@ -1,0 +1,1705 @@
+app:
+  description: AI漫剧工作流基础可导入版。覆盖项目输入、创作任务整理、知识检索、剧情大纲生成、分镜生成、分镜清洗与最终JSON输出。
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: AI漫剧工作流-基础可导入版
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.1.43@c56cb5159e37b2719559550518312773bb08e11baaf5b791cccf472d272b5438
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: template-transform
+      id: start_project-source-build_creative_brief-target
+      source: start_project
+      sourceHandle: source
+      target: build_creative_brief
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: knowledge-retrieval
+      id: build_creative_brief-source-retrieve_knowledge-target
+      source: build_creative_brief
+      sourceHandle: source
+      target: retrieve_knowledge
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: retrieve_knowledge-source-generate_outline-target
+      source: retrieve_knowledge
+      sourceHandle: source
+      target: generate_outline
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: build_creative_brief-source-generate_outline-target
+      source: build_creative_brief
+      sourceHandle: source
+      target: generate_outline
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: start_project-source-generate_outline-target
+      source: start_project
+      sourceHandle: source
+      target: generate_outline
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: parameter-extractor
+      id: generate_outline-source-extract_outline-target
+      source: generate_outline
+      sourceHandle: source
+      target: extract_outline
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: llm
+      id: extract_outline-source-generate_storyboard-target
+      source: extract_outline
+      sourceHandle: source
+      target: generate_storyboard
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: retrieve_knowledge-source-generate_storyboard-target
+      source: retrieve_knowledge
+      sourceHandle: source
+      target: generate_storyboard
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: build_creative_brief-source-generate_storyboard-target
+      source: build_creative_brief
+      sourceHandle: source
+      target: generate_storyboard
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: generate_storyboard-source-normalize_storyboard-target
+      source: generate_storyboard
+      sourceHandle: source
+      target: normalize_storyboard
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: parameter-extractor
+        targetType: code
+      id: extract_outline-source-normalize_storyboard-target
+      source: extract_outline
+      sourceHandle: source
+      target: normalize_storyboard
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: start_project-source-normalize_storyboard-target
+      source: start_project
+      sourceHandle: source
+      target: normalize_storyboard
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: code
+      id: build_creative_brief-source-normalize_storyboard-target
+      source: build_creative_brief
+      sourceHandle: source
+      target: normalize_storyboard
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: normalize_storyboard-source-iterate_scenes-target
+      source: normalize_storyboard
+      sourceHandle: source
+      target: iterate_scenes
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: iterate_scenes
+        sourceType: iteration-start
+        targetType: llm
+      id: iterate_scenes-start-source-generate_image_prompt-target
+      source: iterate_scenesstart
+      sourceHandle: source
+      target: generate_image_prompt
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: iterate_scenes
+        sourceType: iteration-start
+        targetType: llm
+      id: iterate_scenes-start-source-generate_scene_voice-target
+      source: iterate_scenesstart
+      sourceHandle: source
+      target: generate_scene_voice
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: iterate_scenes
+        sourceType: llm
+        targetType: code
+      id: generate_image_prompt-source-merge_scene_output-target
+      source: generate_image_prompt
+      sourceHandle: source
+      target: merge_scene_output
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: iterate_scenes
+        sourceType: llm
+        targetType: code
+      id: generate_scene_voice-source-merge_scene_output-target
+      source: generate_scene_voice
+      sourceHandle: source
+      target: merge_scene_output
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: iterate_scenes-source-finish_project-target
+      source: iterate_scenes
+      sourceHandle: source
+      target: finish_project
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: normalize_storyboard-source-finish_project-target
+      source: normalize_storyboard
+      sourceHandle: source
+      target: finish_project
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: finish_project-source-generate_images_api-target
+      source: finish_project
+      sourceHandle: source
+      target: generate_images_api
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: http-request
+      id: generate_images_api-source-generate_tts_api-target
+      source: generate_images_api
+      sourceHandle: source
+      target: generate_tts_api
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: http-request
+      id: generate_tts_api-source-submit_render_job-target
+      source: generate_tts_api
+      sourceHandle: source
+      target: submit_render_job
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: end
+      id: submit_render_job-source-end_node-target
+      source: submit_render_job
+      sourceHandle: source
+      target: end_node
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: 项目启动
+        selected: false
+        title: start_project
+        type: start
+        variables:
+        - default: urban_mystery_ep001
+          hint: ''
+          label: 项目ID
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: project_id
+        - default: 深夜红点
+          hint: ''
+          label: 片名
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: title
+        - default: 都市悬疑
+          hint: ''
+          label: 题材
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: genre
+        - default: 抖音
+          hint: ''
+          label: 投放平台
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: target_platform
+        - default: '90'
+          hint: ''
+          label: 目标时长(秒)
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: target_duration_sec
+        - default: '1'
+          hint: ''
+          label: 集数
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: episode_no
+        - default: 林夏
+          hint: ''
+          label: 主角
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: main_character
+        - default: 日系漫画分镜, 冷色调, 都市夜景
+          hint: ''
+          label: 风格标签
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: style_tag
+        - default: true
+          hint: ''
+          label: 是否需要旁白
+          options: []
+          placeholder: ''
+          required: true
+          type: checkbox
+          variable: need_narration
+        - default: PG-13
+          hint: ''
+          label: 分级
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: audience_rating
+        - default: 女主深夜加班时，电脑上弹出一封来自三天后自己的邮件。
+          hint: ''
+          label: 剧情种子
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: story_seed
+      height: 412
+      id: start_project
+      position:
+        x: 80
+        y: 260
+      positionAbsolute:
+        x: 80
+        y: 260
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: 创作任务整理
+        selected: false
+        template: |
+          项目编号：{{ project_id }}
+          标题：{{ title }}
+          类型：{{ genre }}
+          目标平台：{{ target_platform }}
+          目标时长：{{ target_duration_sec }} 秒
+          集数：第 {{ episode_no }} 集
+          主角：{{ main_character }}
+          视觉风格：{{ style_tag }}
+          是否需要旁白：{{ need_narration }}
+          受众等级：{{ audience_rating }}
+          故事种子：{{ story_seed }}
+        title: build_creative_brief
+        type: template-transform
+        variables:
+        - value_selector:
+          - start_project
+          - project_id
+          value_type: string
+          variable: project_id
+        - value_selector:
+          - start_project
+          - title
+          value_type: string
+          variable: title
+        - value_selector:
+          - start_project
+          - genre
+          value_type: string
+          variable: genre
+        - value_selector:
+          - start_project
+          - target_platform
+          value_type: string
+          variable: target_platform
+        - value_selector:
+          - start_project
+          - target_duration_sec
+          value_type: number
+          variable: target_duration_sec
+        - value_selector:
+          - start_project
+          - episode_no
+          value_type: number
+          variable: episode_no
+        - value_selector:
+          - start_project
+          - main_character
+          value_type: string
+          variable: main_character
+        - value_selector:
+          - start_project
+          - style_tag
+          value_type: string
+          variable: style_tag
+        - value_selector:
+          - start_project
+          - need_narration
+          value_type: boolean
+          variable: need_narration
+        - value_selector:
+          - start_project
+          - audience_rating
+          value_type: string
+          variable: audience_rating
+        - value_selector:
+          - start_project
+          - story_seed
+          value_type: string
+          variable: story_seed
+      height: 80
+      id: build_creative_brief
+      position:
+        x: 390
+        y: 140
+      positionAbsolute:
+        x: 390
+        y: 140
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - Oyf+cXZ9QSI18L5nRnkxT/YXuJE5Hfpj0Lkap+cIHpNUgdiQVoxWr06Ae5FjyCgG
+        - PsauH3EGyjh+p1vvAlw56Ph5W9jPD3s0Fv4+LDOOOHVPRc1QC3nk7H75TRq8s17r
+        desc: 知识检索
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: gte-rerank-v2
+            provider: langgenius/tongyi/tongyi
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - build_creative_brief
+        - output
+        retrieval_mode: multiple
+        selected: false
+        title: retrieve_knowledge
+        type: knowledge-retrieval
+      height: 146
+      id: retrieve_knowledge
+      position:
+        x: 700
+        y: 140
+      positionAbsolute:
+        x: 700
+        y: 140
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - retrieve_knowledge
+          - result
+        desc: 生成剧情大纲
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen-plus-latest
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 4f0fef54-cf11-45bb-b4bb-1f0f0d1f0001
+          role: system
+          text: |
+            你是短篇AI漫剧编剧。你的任务是根据项目需求和知识库约束，输出一个适合短视频平台的剧情大纲。
+
+            要求：
+            1. 保持主角人设一致
+            2. 必须在前 5 秒给出悬念钩子
+            3. 控制在 {{#start_project.target_duration_sec#}} 秒以内
+            4. 结构清晰，适合后续拆分成 6 到 10 个镜头
+            5. 不要直接输出分镜，只输出剧情大纲
+            6. 输出必须是合法 JSON
+            7. 禁止输出解释、标题、Markdown 代码块、注释、前后缀说明
+            8. beats 必须是数组
+            9. total_estimated_duration_sec 必须是数字
+            10. 禁止输出 <think>、思考过程、推理过程
+            11. 如果拿不准，也必须输出合法 JSON，不能输出任何额外文字
+        - id: 4f0fef54-cf11-45bb-b4bb-1f0f0d1f0002
+          role: user
+          text: |
+            [创作任务]
+            {{#build_creative_brief.output#}}
+
+            [知识库上下文]
+            {{#retrieve_knowledge.result#}}
+
+            [平台]
+            {{#start_project.target_platform#}}
+
+            [目标时长]
+            {{#start_project.target_duration_sec#}}
+
+            只输出以下 JSON 结构，不要多写任何字：
+            {
+              "hook": "前5秒钩子",
+              "theme": "故事主题",
+              "beats": [
+                {
+                  "beat_id": "b1",
+                  "summary": "剧情段落摘要",
+                  "emotion": "情绪",
+                  "estimated_duration_sec": 10
+                }
+              ],
+              "ending_twist": "结尾反转",
+              "total_estimated_duration_sec": 90
+            }
+        selected: false
+        title: generate_outline
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 116
+      id: generate_outline
+      position:
+        x: 1010
+        y: 140
+      positionAbsolute:
+        x: 1010
+        y: 140
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        model:
+          completion_params:
+            temperature: 0.2
+          mode: chat
+          name: qwen-plus-latest
+          provider: langgenius/tongyi/tongyi
+        parameters:
+        - description: 开头钩子
+          name: outline_hook
+          required: false
+          type: string
+        - description: 主题
+          name: outline_theme
+          required: false
+          type: string
+        - description: 剧情节拍数组
+          name: outline_beats
+          required: false
+          type: array[object]
+        - description: 结尾反转
+          name: outline_ending_twist
+          required: false
+          type: string
+        - description: 总预估时长
+          name: outline_total_duration
+          required: false
+          type: number
+        query:
+        - generate_outline
+        - text
+        reasoning_mode: prompt
+        selected: false
+        title: extract_outline
+        type: parameter-extractor
+        vision:
+          enabled: false
+      height: 88
+      id: extract_outline
+      position:
+        x: 1320
+        y: 140
+      positionAbsolute:
+        x: 1320
+        y: 140
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - retrieve_knowledge
+          - result
+        desc: 生成分镜脚本
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen-plus-latest
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 6f0fef54-cf11-45bb-b4bb-1f0f0d1f0001
+          role: system
+          text: |
+            你是专业分镜导演。请把剧情大纲转为适合 AI 漫剧生产的镜头级 JSON。
+
+            必须遵守以下要求：
+            1. 生成 6 到 10 个镜头
+            2. 每个镜头时长 3 到 12 秒
+            3. 总时长尽量接近目标时长
+            4. 镜头描述必须具体、可画面化、可用于后续生成图像
+            5. 保持角色设定、地点逻辑、情绪推进一致
+            6. dialogue_draft 和 narration_draft 可以简短，但必须可用
+            7. sfx 必须是数组
+            8. 输出必须是合法 JSON
+            9. 禁止输出解释、标题、Markdown 代码块、注释、前后缀说明
+            10. 禁止输出 <think>、思考过程、推理过程
+            11. 禁止输出省略号占位、半截字段、未闭合字符串、未闭合数组、未闭合对象
+            12. 如果无法完整生成 6 到 10 个镜头，允许减少镜头数量，但必须保证 JSON 完整合法
+            13. 所有字符串内部如果需要引号，请改写表达，避免破坏 JSON
+        - id: 6f0fef54-cf11-45bb-b4bb-1f0f0d1f0002
+          role: user
+          text: |
+            [创作任务]
+            {{#build_creative_brief.output#}}
+
+            [知识库上下文]
+            {{#retrieve_knowledge.result#}}
+
+            [剧情大纲]
+            hook: {{#extract_outline.outline_hook#}}
+            theme: {{#extract_outline.outline_theme#}}
+            beats: {{#extract_outline.outline_beats#}}
+            ending_twist: {{#extract_outline.outline_ending_twist#}}
+            duration: {{#extract_outline.outline_total_duration#}}
+
+            只输出以下 JSON 结构，不要多写任何字。
+            再强调一次：不要输出 <think>，不要输出解释，不要输出 Markdown 代码块，不要输出示例外的任何内容。
+            {
+              "project_id": "",
+              "title": "",
+              "scenes": [
+                {
+                  "scene_id": "s01",
+                  "shot_id": "s01_sh01",
+                  "duration_sec": 6,
+                  "location": "",
+                  "camera": "",
+                  "shot_type": "",
+                  "visual_description": "",
+                  "dialogue_draft": "",
+                  "narration_draft": "",
+                  "emotion": "",
+                  "sfx": [],
+                  "transition": ""
+                }
+              ]
+            }
+        selected: false
+        title: generate_storyboard
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 116
+      id: generate_storyboard
+      position:
+        x: 1630
+        y: 140
+      positionAbsolute:
+        x: 1630
+        y: 140
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: |
+          import json
+          import re
+
+          def strip_markdown_fence(text):
+              if not isinstance(text, str):
+                  return text
+              text = text.strip()
+              if text.startswith("```json"):
+                  text = text[7:]
+              elif text.startswith("```"):
+                  text = text[3:]
+              if text.endswith("```"):
+                  text = text[:-3]
+              return text.strip()
+
+          def strip_think_block(text):
+              if not isinstance(text, str):
+                  return text
+              text = re.sub(r"^\s*<think>.*?</think>\s*", "", text, flags=re.S)
+              text = re.sub(r"^\s*<think>.*", "", text, flags=re.S) if text.strip().startswith("<think>") else text
+              return text.strip()
+
+          def extract_json_object(text):
+              if not isinstance(text, str):
+                  return text
+              start = text.find("{")
+              end = text.rfind("}")
+              if start == -1 or end == -1 or end <= start:
+                  raise ValueError("storyboard_text 里没有找到完整的 JSON 对象")
+              return text[start:end + 1]
+
+          def safe_number(value, fallback):
+              try:
+                  if value is None or value == "":
+                      return fallback
+                  n = float(value)
+                  if n.is_integer():
+                      return int(n)
+                  return n
+              except Exception:
+                  return fallback
+
+          def safe_string(value, fallback=""):
+              return value if isinstance(value, str) else fallback
+
+          def safe_array(value):
+              if isinstance(value, list):
+                  return value
+              if isinstance(value, str) and value.strip():
+                  return [value.strip()]
+              return []
+
+          def main(storyboard_text: str,
+                   creative_brief: str,
+                   genre: str,
+                   target_platform: str,
+                   target_duration_sec,
+                   outline_hook: str,
+                   outline_theme: str,
+                   outline_beats,
+                   outline_ending_twist: str,
+                   outline_total_duration):
+              source = strip_markdown_fence(storyboard_text)
+              source = strip_think_block(source)
+              source = extract_json_object(source)
+
+              try:
+                  raw = json.loads(source) if isinstance(source, str) else source
+              except Exception as e:
+                  preview = source[:800] if isinstance(source, str) else str(source)[:800]
+                  raise ValueError(
+                      "storyboard_text 不是合法 JSON。"
+                      " 通常原因是上游 LLM 输出了思考内容、解释文字、被截断，或 JSON 内部字符串破损。"
+                      f" 原始解析错误: {e}. 内容预览: {preview}"
+                  )
+
+              raw_scenes = raw.get("scenes") if isinstance(raw, dict) else []
+              raw_scenes = raw_scenes if isinstance(raw_scenes, list) else []
+
+              scenes = []
+              for index, scene in enumerate(raw_scenes):
+                  scene = scene if isinstance(scene, dict) else {}
+                  scene_no = str(index + 1).zfill(2)
+                  scenes.append({
+                      "scene_id": safe_string(scene.get("scene_id"), f"s{scene_no}"),
+                      "shot_id": safe_string(scene.get("shot_id"), f"s{scene_no}_sh01"),
+                      "duration_sec": safe_number(scene.get("duration_sec"), 5),
+                      "location": safe_string(scene.get("location")),
+                      "camera": safe_string(scene.get("camera")),
+                      "shot_type": safe_string(scene.get("shot_type")),
+                      "visual_description": safe_string(scene.get("visual_description")),
+                      "dialogue_draft": safe_string(scene.get("dialogue_draft")),
+                      "narration_draft": safe_string(scene.get("narration_draft")),
+                      "emotion": safe_string(scene.get("emotion"), "neutral"),
+                      "sfx": safe_array(scene.get("sfx")),
+                      "transition": safe_string(scene.get("transition"), "cut")
+                  })
+
+              storyboard_project_id = safe_string(raw.get("project_id") if isinstance(raw, dict) else None)
+              storyboard_title = safe_string(raw.get("title") if isinstance(raw, dict) else None)
+
+              final_project = {
+                  "project_id": storyboard_project_id,
+                  "title": storyboard_title,
+                  "genre": genre,
+                  "target_platform": target_platform,
+                  "target_duration_sec": safe_number(target_duration_sec, 90),
+                  "creative_brief": creative_brief,
+                  "outline": {
+                      "hook": outline_hook,
+                      "theme": outline_theme,
+                      "beats": outline_beats if isinstance(outline_beats, list) else [],
+                      "ending_twist": outline_ending_twist,
+                      "total_estimated_duration_sec": safe_number(outline_total_duration, safe_number(target_duration_sec, 90))
+                  },
+                  "storyboard_clean": {
+                      "project_id": storyboard_project_id,
+                      "title": storyboard_title,
+                      "scenes": scenes
+                  },
+                  "next_action": "expand_iteration_or_send_to_image_tts"
+              }
+
+              return {
+                  "storyboard_project_id": storyboard_project_id,
+                  "storyboard_title": storyboard_title,
+                  "storyboard_scenes": scenes,
+                  "final_project_json": json.dumps(final_project, ensure_ascii=False, indent=2)
+              }
+        code_language: python3
+        desc: 清洗分镜并组装最终项目JSON
+        outputs:
+          final_project_json:
+            children: null
+            type: string
+          storyboard_project_id:
+            children: null
+            type: string
+          storyboard_scenes:
+            children: null
+            type: array[object]
+          storyboard_title:
+            children: null
+            type: string
+        selected: false
+        title: normalize_storyboard
+        type: code
+        variables:
+        - value_selector:
+          - generate_storyboard
+          - text
+          value_type: string
+          variable: storyboard_text
+        - value_selector:
+          - build_creative_brief
+          - output
+          value_type: string
+          variable: creative_brief
+        - value_selector:
+          - start_project
+          - genre
+          value_type: string
+          variable: genre
+        - value_selector:
+          - start_project
+          - target_platform
+          value_type: string
+          variable: target_platform
+        - value_selector:
+          - start_project
+          - target_duration_sec
+          value_type: number
+          variable: target_duration_sec
+        - value_selector:
+          - extract_outline
+          - outline_hook
+          value_type: string
+          variable: outline_hook
+        - value_selector:
+          - extract_outline
+          - outline_theme
+          value_type: string
+          variable: outline_theme
+        - value_selector:
+          - extract_outline
+          - outline_beats
+          value_type: array[object]
+          variable: outline_beats
+        - value_selector:
+          - extract_outline
+          - outline_ending_twist
+          value_type: string
+          variable: outline_ending_twist
+        - value_selector:
+          - extract_outline
+          - outline_total_duration
+          value_type: number
+          variable: outline_total_duration
+      height: 88
+      id: normalize_storyboard
+      position:
+        x: 1940
+        y: 140
+      positionAbsolute:
+        x: 1940
+        y: 140
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: 逐镜头迭代
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 220
+        is_parallel: false
+        iterator_input_type: array[object]
+        iterator_selector:
+        - normalize_storyboard
+        - storyboard_scenes
+        output_selector:
+        - merge_scene_output
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: iterate_scenesstart
+        title: iterate_scenes
+        type: iteration
+        width: 900
+      height: 220
+      id: iterate_scenes
+      position:
+        x: 2270
+        y: 120
+      positionAbsolute:
+        x: 2270
+        y: 120
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 900
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: iterate_scenesstart
+      parentId: iterate_scenes
+      position:
+        x: 28
+        y: 88
+      positionAbsolute:
+        x: 2298
+        y: 208
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - retrieve_knowledge
+          - result
+        desc: 生成图像提示词
+        isInIteration: true
+        isInLoop: false
+        iteration_id: iterate_scenes
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen-plus-latest
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 8f0fef54-cf11-45bb-b4bb-1f0f0d1f0001
+          role: system
+          text: |
+            你是 AI 绘图提示词设计师。请把当前镜头转换为稳定、可控、适合图像生成模型使用的提示词。
+
+            必须遵守以下要求：
+            1. image_prompt 使用英文
+            2. 保留角色一致性，尤其是年龄、性别、发型、服装、气质
+            3. 体现镜头景别、情绪、地点、光影、构图
+            4. 风格要符合整体项目风格和知识库约束
+            5. negative_prompt 用于排除常见错误和风格跑偏
+            6. 输出必须是合法 JSON
+            7. 禁止输出解释、标题、Markdown 代码块、<think>
+            8. 如果拿不准，也必须输出合法 JSON
+            9. 林夏的人设必须全镜头固定，不得漂移：
+               - 22岁东亚女性
+               - 黑色长发，低马尾
+               - 灰白格纹衬衫，深色外套
+               - 不戴眼镜
+               - 冷静克制、疲惫但警觉
+               - 互联网公司设计师
+            10. character_lock 必须严格复用同一套固定描述，不能每镜头改发型、服装、配饰
+        - id: 8f0fef54-cf11-45bb-b4bb-1f0f0d1f0002
+          role: user
+          text: |
+            [整体创作任务]
+            {{#build_creative_brief.output#}}
+
+            [知识库约束]
+            {{#retrieve_knowledge.result#}}
+
+            [当前镜头]
+            {{#iterate_scenes.item#}}
+
+            [固定角色锁]
+            Lin Xia, 22-year-old East Asian female, black long hair in a low ponytail, gray-white plaid shirt, dark blazer, no glasses, tired but alert eyes, calm restrained temperament, internet company designer.
+
+            只输出以下 JSON 结构，不要多写任何字：
+            {
+              "shot_id": "",
+              "image_prompt": "",
+              "negative_prompt": "",
+              "character_lock": "",
+              "composition_notes": ""
+            }
+        selected: false
+        title: generate_image_prompt
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 116
+      id: generate_image_prompt
+      parentId: iterate_scenes
+      position:
+        x: 104
+        y: 36
+      positionAbsolute:
+        x: 2374
+        y: 156
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        desc: 生成台词与旁白
+        isInIteration: true
+        isInLoop: false
+        iteration_id: iterate_scenes
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen-plus-latest
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 9f0fef54-cf11-45bb-b4bb-1f0f0d1f0001
+          role: system
+          text: |
+            你是短视频漫剧台词编剧。请为单个镜头输出简短、可配音、适合字幕展示的文本。
+
+            必须遵守以下要求：
+            1. 语言简短，避免长句
+            2. 更口语化，不要写得像小说
+            3. 情绪明确，适合语音表演
+            4. narration 和 dialogue 都要可直接用于 TTS
+            5. speech_rate 必须是数字
+            6. 输出必须是合法 JSON
+            7. 禁止输出解释、标题、Markdown 代码块、<think>
+            8. 如果 need_narration 为 false，则 narration 输出空字符串
+        - id: 9f0fef54-cf11-45bb-b4bb-1f0f0d1f0002
+          role: user
+          text: |
+            [创作任务]
+            {{#build_creative_brief.output#}}
+
+            [当前镜头]
+            {{#iterate_scenes.item#}}
+
+            [是否需要旁白]
+            {{#start_project.need_narration#}}
+
+            只输出以下 JSON 结构，不要多写任何字：
+            {
+              "shot_id": "",
+              "dialogue": "",
+              "narration": "",
+              "voice_emotion": "",
+              "speech_rate": 1.0,
+              "subtitle_text": ""
+            }
+        selected: false
+        title: generate_scene_voice
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 116
+      id: generate_scene_voice
+      parentId: iterate_scenes
+      position:
+        x: 104
+        y: 190
+      positionAbsolute:
+        x: 2374
+        y: 310
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+      zIndex: 1002
+    - data:
+        code: |
+          import json
+          import re
+
+          def strip_markdown_fence(text):
+              if not isinstance(text, str):
+                  return text
+              text = text.strip()
+              if text.startswith("```json"):
+                  text = text[7:]
+              elif text.startswith("```"):
+                  text = text[3:]
+              if text.endswith("```"):
+                  text = text[:-3]
+              return text.strip()
+
+          def strip_think_block(text):
+              if not isinstance(text, str):
+                  return text
+              text = re.sub(r"^\s*<think>.*?</think>\s*", "", text, flags=re.S)
+              text = re.sub(r"^\s*<think>.*", "", text, flags=re.S) if text.strip().startswith("<think>") else text
+              return text.strip()
+
+          def extract_json_object(text):
+              if not isinstance(text, str):
+                  return text
+              start = text.find("{")
+              end = text.rfind("}")
+              if start == -1 or end == -1 or end <= start:
+                  raise ValueError("迭代结果里没有找到完整 JSON 对象")
+              return text[start:end + 1]
+
+          def parse_json_text(text, label):
+              source = strip_markdown_fence(text)
+              source = strip_think_block(source)
+              source = extract_json_object(source)
+              try:
+                  return json.loads(source)
+              except Exception as e:
+                  preview = source[:800]
+                  raise ValueError(f"{label} 不是合法 JSON。原始解析错误: {e}. 内容预览: {preview}")
+
+          def safe_number(value, fallback):
+              try:
+                  if value is None or value == "":
+                      return fallback
+                  n = float(value)
+                  if n.is_integer():
+                      return int(n)
+                  return n
+              except Exception:
+                  return fallback
+
+          def main(current_scene, image_result_text: str, voice_result_text: str):
+              scene = current_scene if isinstance(current_scene, dict) else {}
+              image_result = parse_json_text(image_result_text, "generate_image_prompt")
+              voice_result = parse_json_text(voice_result_text, "generate_scene_voice")
+
+              result = {
+                  "scene_id": scene.get("scene_id", ""),
+                  "shot_id": scene.get("shot_id", image_result.get("shot_id", voice_result.get("shot_id", ""))),
+                  "duration_sec": safe_number(scene.get("duration_sec"), 5),
+                  "location": scene.get("location", ""),
+                  "camera": scene.get("camera", ""),
+                  "shot_type": scene.get("shot_type", ""),
+                  "visual_description": scene.get("visual_description", ""),
+                  "emotion": scene.get("emotion", ""),
+                  "sfx": scene.get("sfx", []) if isinstance(scene.get("sfx", []), list) else [],
+                  "transition": scene.get("transition", "cut"),
+                  "image_prompt": image_result.get("image_prompt", ""),
+                  "negative_prompt": image_result.get("negative_prompt", ""),
+                  "character_lock": image_result.get("character_lock", ""),
+                  "composition_notes": image_result.get("composition_notes", ""),
+                  "dialogue": voice_result.get("dialogue", ""),
+                  "narration": voice_result.get("narration", ""),
+                  "voice_emotion": voice_result.get("voice_emotion", ""),
+                  "speech_rate": safe_number(voice_result.get("speech_rate"), 1.0),
+                  "subtitle_text": voice_result.get("subtitle_text", "")
+              }
+
+              return {
+                  "result": result
+              }
+        code_language: python3
+        desc: 合并单镜头结果
+        isInIteration: true
+        isInLoop: false
+        iteration_id: iterate_scenes
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: merge_scene_output
+        type: code
+        variables:
+        - value_selector:
+          - iterate_scenes
+          - item
+          value_type: object
+          variable: current_scene
+        - value_selector:
+          - generate_image_prompt
+          - text
+          value_type: string
+          variable: image_result_text
+        - value_selector:
+          - generate_scene_voice
+          - text
+          value_type: string
+          variable: voice_result_text
+      height: 72
+      id: merge_scene_output
+      parentId: iterate_scenes
+      position:
+        x: 394
+        y: 112
+      positionAbsolute:
+        x: 2664
+        y: 232
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 264
+      zIndex: 1002
+    - data:
+        code: |
+          import json
+
+          def safe_number(value, fallback):
+              try:
+                  if value is None or value == "":
+                      return fallback
+                  n = float(value)
+                  if n.is_integer():
+                      return int(n)
+                  return n
+              except Exception:
+                  return fallback
+
+          def main(project_id: str,
+                   title: str,
+                   genre: str,
+                   target_platform: str,
+                   target_duration_sec,
+                   creative_brief: str,
+                   outline_hook: str,
+                   outline_theme: str,
+                   outline_beats,
+                   outline_ending_twist: str,
+                   outline_total_duration,
+                   storyboard_project_id: str,
+                   storyboard_title: str,
+                   storyboard_scenes,
+                   enriched_scenes):
+              final_project = {
+                  "project_id": storyboard_project_id or project_id,
+                  "title": storyboard_title or title,
+                  "genre": genre,
+                  "target_platform": target_platform,
+                  "target_duration_sec": safe_number(target_duration_sec, 90),
+                  "creative_brief": creative_brief,
+                  "outline": {
+                      "hook": outline_hook,
+                      "theme": outline_theme,
+                      "beats": outline_beats if isinstance(outline_beats, list) else [],
+                      "ending_twist": outline_ending_twist,
+                      "total_estimated_duration_sec": safe_number(outline_total_duration, safe_number(target_duration_sec, 90))
+                  },
+                  "storyboard_clean": {
+                      "project_id": storyboard_project_id or project_id,
+                      "title": storyboard_title or title,
+                      "scenes": storyboard_scenes if isinstance(storyboard_scenes, list) else []
+                  },
+                  "enriched_scenes": enriched_scenes if isinstance(enriched_scenes, list) else [],
+                  "next_action": "send_to_image_tts_and_render"
+              }
+
+              return {
+                  "final_project_json": json.dumps(final_project, ensure_ascii=False, indent=2),
+                  "enriched_scenes": final_project["enriched_scenes"]
+              }
+        code_language: python3
+        desc: 汇总最终项目
+        outputs:
+          enriched_scenes:
+            children: null
+            type: array[object]
+          final_project_json:
+            children: null
+            type: string
+        selected: false
+        title: finish_project
+        type: code
+        variables:
+        - value_selector:
+          - start_project
+          - project_id
+          value_type: string
+          variable: project_id
+        - value_selector:
+          - start_project
+          - title
+          value_type: string
+          variable: title
+        - value_selector:
+          - start_project
+          - genre
+          value_type: string
+          variable: genre
+        - value_selector:
+          - start_project
+          - target_platform
+          value_type: string
+          variable: target_platform
+        - value_selector:
+          - start_project
+          - target_duration_sec
+          value_type: number
+          variable: target_duration_sec
+        - value_selector:
+          - build_creative_brief
+          - output
+          value_type: string
+          variable: creative_brief
+        - value_selector:
+          - extract_outline
+          - outline_hook
+          value_type: string
+          variable: outline_hook
+        - value_selector:
+          - extract_outline
+          - outline_theme
+          value_type: string
+          variable: outline_theme
+        - value_selector:
+          - extract_outline
+          - outline_beats
+          value_type: array[object]
+          variable: outline_beats
+        - value_selector:
+          - extract_outline
+          - outline_ending_twist
+          value_type: string
+          variable: outline_ending_twist
+        - value_selector:
+          - extract_outline
+          - outline_total_duration
+          value_type: number
+          variable: outline_total_duration
+        - value_selector:
+          - normalize_storyboard
+          - storyboard_project_id
+          value_type: string
+          variable: storyboard_project_id
+        - value_selector:
+          - normalize_storyboard
+          - storyboard_title
+          value_type: string
+          variable: storyboard_title
+        - value_selector:
+          - normalize_storyboard
+          - storyboard_scenes
+          value_type: array[object]
+          variable: storyboard_scenes
+        - value_selector:
+          - iterate_scenes
+          - output
+          value_type: array[object]
+          variable: enriched_scenes
+      height: 88
+      id: finish_project
+      position:
+        x: 3210
+        y: 160
+      positionAbsolute:
+        x: 3210
+        y: 160
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - key: ''
+            type: text
+            value: '{"project": {{#finish_project.final_project_json#}}, "task": "generate_images"}'
+          type: json
+        desc: 占位节点：调用你的文生图服务
+        headers: 'Content-Type:application/json'
+        method: post
+        params: ''
+        retry_config:
+          enabled: false
+          exponential_backoff:
+            enabled: false
+            max_interval: 10000
+            multiplier: 2
+          max_retries: 1
+          retry_interval: 1000
+        selected: false
+        timeout:
+          connect: 30
+          read: 1800
+          write: 120
+        title: generate_images_api
+        type: http-request
+        url: http://host.docker.internal:8000/api/generate-images
+        variables: []
+      height: 120
+      id: generate_images_api
+      position:
+        x: 3510
+        y: 40
+      positionAbsolute:
+        x: 3510
+        y: 40
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - key: ''
+            type: text
+            value: '{{#generate_images_api.body#}}'
+          type: json
+        desc: 占位节点：调用你的 TTS 服务
+        headers: 'Content-Type:application/json'
+        method: post
+        params: ''
+        retry_config:
+          enabled: false
+          exponential_backoff:
+            enabled: false
+            max_interval: 10000
+            multiplier: 2
+          max_retries: 1
+          retry_interval: 1000
+        selected: false
+        timeout:
+          connect: 30
+          read: 900
+          write: 120
+        title: generate_tts_api
+        type: http-request
+        url: http://host.docker.internal:8000/api/generate-tts
+        variables: []
+      height: 120
+      id: generate_tts_api
+      position:
+        x: 3810
+        y: 40
+      positionAbsolute:
+        x: 3810
+        y: 40
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - key: ''
+            type: text
+            value: '{{#generate_tts_api.body#}}'
+          type: json
+        desc: 占位节点：提交视频合成任务
+        headers: 'Content-Type:application/json'
+        method: post
+        params: ''
+        retry_config:
+          enabled: false
+          exponential_backoff:
+            enabled: false
+            max_interval: 10000
+            multiplier: 2
+          max_retries: 1
+          retry_interval: 1000
+        selected: false
+        timeout:
+          connect: 30
+          read: 1800
+          write: 120
+        title: submit_render_job
+        type: http-request
+        url: http://host.docker.internal:8000/api/render-video
+        variables: []
+      height: 120
+      id: submit_render_job
+      position:
+        x: 4110
+        y: 40
+      positionAbsolute:
+        x: 4110
+        y: 40
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+    - data:
+        desc: 输出最终项目
+        outputs:
+        - value_selector:
+          - finish_project
+          - final_project_json
+          value_type: string
+          variable: final_project_json
+        - value_selector:
+          - generate_images_api
+          - status_code
+          value_type: number
+          variable: image_status_code
+        - value_selector:
+          - generate_tts_api
+          - status_code
+          value_type: number
+          variable: tts_status_code
+        - value_selector:
+          - submit_render_job
+          - status_code
+          value_type: number
+          variable: render_status_code
+        - value_selector:
+          - submit_render_job
+          - body
+          value_type: string
+          variable: render_response_body
+        selected: false
+        title: end_node
+        type: end
+      height: 116
+      id: end_node
+      position:
+        x: 4420
+        y: 40
+      positionAbsolute:
+        x: 4420
+        y: 40
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -120
+      y: 20
+      zoom: 0.34
+  rag_pipeline_variables: []
